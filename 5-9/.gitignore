@@ -1,0 +1,37 @@
+# Dependencias
+node_modules/
+package-lock.json
+
+# Variables de entorno
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Base de datos
+*.sql
+*.sqlite
+*.db
+database/backups/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos temporales
+temp/
+tmp/
+dist/
+build/
+

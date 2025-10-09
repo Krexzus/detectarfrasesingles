@@ -1,0 +1,702 @@
+{
+  "info": {
+    "name": "API RESTful - Sistema de Noticias",
+    "description": "Colección completa de endpoints para probar la API de noticias con Node.js, Express y Sequelize",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "jwt_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Check",
+      "item": [
+        {
+          "name": "Verificar Estado de la API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Verifica el estado de salud de la API y la conexión a la base de datos. Útil para monitoreo."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔐 Autenticación",
+      "item": [
+        {
+          "name": "Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario de Prueba\",\n  \"email\": \"prueba@test.com\",\n  \"password\": \"password123\",\n  \"telefono\": \"+1234567890\",\n  \"id_perfil\": 3,\n  \"id_estado\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Iniciar Sesión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('jwt_token', response.token);",
+                  "    console.log('Token JWT guardado:', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@noticias.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 Usuarios",
+      "item": [
+        {
+          "name": "Obtener Todos los Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nuevo Usuario\",\n  \"email\": \"nuevo@test.com\",\n  \"password\": \"password123\",\n  \"telefono\": \"+0987654321\",\n  \"id_perfil\": 3,\n  \"id_estado\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario Actualizado\",\n  \"telefono\": \"+1112223333\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/usuarios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏷️ Perfiles",
+      "item": [
+        {
+          "name": "Obtener Todos los Perfiles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfiles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfiles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener Perfil por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfiles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfiles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Perfil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Moderador\",\n  \"descripcion\": \"Usuario con permisos moderados\",\n  \"nivel_permiso\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/perfiles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfiles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Usuario con permisos moderados actualizado\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/perfiles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfiles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Perfil",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/perfiles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "perfiles",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Estados",
+      "item": [
+        {
+          "name": "Obtener Todos los Estados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/estados",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estados"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener Estado por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/estados/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estados",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Estado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Archivado\",\n  \"descripcion\": \"Estado archivado\",\n  \"color\": \"#6c757d\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/estados",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estados"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Estado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Estado archivado actualizado\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/estados/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estados",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Estado",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/estados/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estados",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📂 Categorías",
+      "item": [
+        {
+          "name": "Obtener Todas las Categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener Categoría por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Categoría",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ciencia\",\n  \"descripcion\": \"Noticias científicas y tecnológicas avanzadas\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Categoría",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Noticias científicas y de investigación\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Categoría",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📰 Noticias",
+      "item": [
+        {
+          "name": "Obtener Todas las Noticias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/noticias?limite=10&pagina=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "10"
+                },
+                {
+                  "key": "pagina",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Noticias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/noticias?buscar=tecnologia",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "tecnologia"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener Noticia por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/noticias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Noticia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Nueva Noticia de Prueba\",\n  \"contenido\": \"Este es el contenido completo de la noticia de prueba. Incluye información detallada sobre el tema.\",\n  \"resumen\": \"Resumen breve de la noticia de prueba\",\n  \"id_categoria\": 1,\n  \"id_estado\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/noticias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Noticia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Noticia Actualizada\",\n  \"contenido\": \"Contenido actualizado de la noticia\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/noticias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Noticia",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/noticias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mis Noticias (Usuario autenticado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/noticias/usuario/mis-noticias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "noticias",
+                "usuario",
+                "mis-noticias"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
